@@ -5,7 +5,9 @@ A 2.5D side-scrolling dark-fantasy beat 'em up built with **Godot 4.3** (GDScrip
 **Play:** https://wanwancompany.github.io
 
 > Adults only. Graphic violence, blood, gore and mature relationship themes. All characters are adults.
-> This build ships placeholder art only (procedurally drawn, clothed characters with dark-brown outlines).
+> Art status: anime sprite sheets (8 frames x 8 actions, transparent) for the 4 heroes, 9 soldiers (5 male, 4 female), General Kravan and 8 villagers;
+> hero portraits; Private Evening backgrounds and separate male/female layers for 5 clothed, non-sexual poses. Still drawn in code: stage backdrops,
+> story slides, the stub bosses (Mae Naga etc.) and enemy/boss portraits. Previews: `preview/`. Art pipeline notes: see "Art pipeline" below.
 
 ## Repo layout
 
@@ -55,7 +57,15 @@ stage / village. Saves go to `user://rage_and_fury_save.json` (IndexedDB in the 
 
 ## Art slots
 
-All placeholder art is drawn in code (`char_painter.gd`, `backdrop.gd`). When a file below exists, the game uses it automatically.
+Anything without a file is drawn in code (`char_painter.gd`, `backdrop.gd`). When a file below exists, the game uses it automatically. `CharPainter.paint()` itself uses `assets/sprites/<id>.png` when present, so sheets show up everywhere (stage, village, world map, title, story, portraits, Private Evening fallback).
+
+Villager sheets only have real idle and walk rows; other rows repeat idle. Normal enemies' jump/special rows repeat idle/punch (they never use those states).
+
+**Private Evening layers:** lookup per layer is `scenes/<loc>/<pose>/<hero_id>+<partner_id>/<layer>.png`, then `scenes/<loc>/<pose>/<layer>.png`, then `scenes/_shared/<pose>/<layer>.png`, then the location background `scenes/<loc>/bg.jpg`. The shipped shared layers show Khem with Malai (hero_body = man, partner_body = woman, hero_outfit = the man's arm/hand parts that sit in front of her). Add per-couple folders to give other pairs their own art.
+
+### Art pipeline
+
+Generated on magenta, keyed to alpha with Pillow/scipy, sliced into 8 frames per action and packed to 128x160 cells (feet bottom-centre, facing right), then quantised to 256 colours. Full-quality sheets and scripts live outside the repo in the build box at `/workspace/rage-and-fury-art`.
 
 ### Character sprite sheets (8 frames)
 

@@ -247,7 +247,7 @@ func _draw() -> void:
 	draw_set_transform(Vector2(0, -z), 0.0, Vector2.ONE)
 	if ko and not surrendered:
 		if team == "hero":
-			CharPainter.paint(self, def, "down", 0, facing, 1.0, Color(0.6, 0.5, 0.5, 0.8))
+			CharPainter.paint(self, def, "down", 7, facing, 1.0, Color(0.6, 0.5, 0.5, 0.8))
 		return
 	var pose := state
 	if surrendered:
@@ -257,6 +257,10 @@ func _draw() -> void:
 	var frame := int(anim_t * 12.0) % 8
 	if state in ["punch", "punch2", "kick", "special", "cast"]:
 		frame = clampi(int(state_t / 0.05), 0, 7)
+	elif pose == "down":
+		frame = clampi(int(state_t * 10.0), 0, 7)
+	elif pose == "hurt":
+		frame = clampi(int(state_t * 25.0), 0, 7)
 	var tint := Color.WHITE
 	if flash > 0.0:
 		tint = Color(1.8, 1.2, 1.2)

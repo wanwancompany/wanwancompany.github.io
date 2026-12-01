@@ -1,6 +1,6 @@
 class_name CharPainter
 extends RefCounted
-## Procedural anime-style placeholder characters with DARK-BROWN outlines (not black).
+## Character drawing: sprite sheets when present, else procedural anime-style placeholders with DARK-BROWN outlines (not black).
 ## Real art: drop an 8-frame sprite sheet at res://assets/sprites/<id>.png (see README) and
 ## Fighter will use it instead of this painter automatically.
 
@@ -28,8 +28,34 @@ static func circle(ci: CanvasItem, p: Vector2, r: float, col: Color) -> void:
 	ci.draw_circle(p, r + OW, OUTLINE)
 	ci.draw_circle(p, r, col)
 
+const SHEET_ROWS := {"idle": 0, "walk": 1, "punch": 2, "punch2": 2, "kick": 3, "jump": 4, "special": 5, "cast": 5, "hurt": 6, "down": 7, "sit": 0}
+static var _sheets := {}
+
+## Returns the 8x8 sprite sheet for a character (res://assets/sprites/<id>.png) or null.
+static func sheet_for(def: Dictionary) -> Texture2D:
+	var id: String = def.get("id", "")
+	if not _sheets.has(id):
+		var p := "res://assets/sprites/%s.png" % id
+		_sheets[id] = load(p) if id != "" and ResourceLoader.exists(p) else null
+	return _sheets[id]
+
+## Draws one cell of a sheet with the feet at the current origin. facing < 0 mirrors it.
+static func draw_sheet(ci: CanvasItem, tex: Texture2D, pose: String, frame: int, facing: int, sc := 1.0, tint := Color.WHITE) -> void:
+	var fw := tex.get_width() / 8.0
+	var fh := tex.get_height() / 8.0
+	var src := Rect2((posmod(frame, 8)) * fw, int(SHEET_ROWS.get(pose, 0)) * fh, fw, fh)
+	var dst := Rect2(-fw * 0.5 * sc, -fh * sc, fw * sc, fh * sc)
+	if facing < 0:
+		dst = Rect2(fw * 0.5 * sc, -fh * sc, -fw * sc, fh * sc)
+	ci.draw_texture_rect_region(tex, dst, src, tint)
+
 ## pose: idle, walk, punch, punch2, kick, jump, special, cast, hurt, down, sit
+## Uses the character's sprite sheet when one exists, otherwise the procedural placeholder.
 static func paint(ci: CanvasItem, def: Dictionary, pose: String, frame: int, facing: int, sc := 1.0, tint := Color.WHITE) -> void:
+	var tex := sheet_for(def)
+	if tex:
+		draw_sheet(ci, tex, pose, frame, facing, sc, tint)
+		return
 	var f := float(facing)
 	var skin := c(def, "skin") * tint
 	var hair := c(def, "hair") * tint

@@ -1,12 +1,12 @@
 {"note":"Adult scene framework. Only partners in a consenting relationship (dating or married AND has_consented=true) appear here. Captives, hostages and recruited prisoners are never eligible.",
  "locations":[
-  {"id":"inn_room","name":"Lotus Inn - Private Room","village":"village_lotus","bg":"res://assets/scenes/inn_room/bg.png"},
-  {"id":"forest_spring","name":"Moonwell Forest Spring","village":"village_lotus","bg":"res://assets/scenes/forest_spring/bg.png"},
-  {"id":"shrine_garden","name":"Ruined Shrine Garden","village":"village_lotus","bg":"res://assets/scenes/shrine_garden/bg.png"}],
+  {"id":"inn_room","name":"Lotus Inn - Private Room","village":"village_lotus","bg":"res://assets/scenes/inn_room/bg.jpg"},
+  {"id":"forest_spring","name":"Moonwell Forest Spring","village":"village_lotus","bg":"res://assets/scenes/forest_spring/bg.jpg"},
+  {"id":"shrine_garden","name":"Ruined Shrine Garden","village":"village_lotus","bg":"res://assets/scenes/shrine_garden/bg.jpg"}],
  "poses":[
-  {"id":"pose1","name":"Scene 1 - Quiet Talk"},
+  {"id":"pose1","name":"Scene 1 - Sitting Together"},
   {"id":"pose2","name":"Scene 2 - Embrace"},
-  {"id":"pose3","name":"Scene 3 - Resting Together"},
-  {"id":"pose4","name":"Scene 4 - Lantern Dance"},
-  {"id":"pose5","name":"Scene 5 - Morning After"}],
+  {"id":"pose3","name":"Scene 3 - Holding Hands"},
+  {"id":"pose4","name":"Scene 4 - Leaning on a Shoulder"},
+  {"id":"pose5","name":"Scene 5 - Kiss on the Cheek"}],
  "layer_order":["bg","partner_back","hero_body","partner_body","hero_outfit","partner_outfit","fx","fore"]}

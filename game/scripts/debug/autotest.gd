@@ -60,6 +60,10 @@ func _process(delta: float) -> void:
 			cs.pause.show_relationships()
 		if t > 5.0 and t < 5.1:
 			cs.pause.close(); cs._open_dialog(GameData.npcs["npc_malai"])
+	if scene == "ScenePlayer" and cs and cs.has_method("_set_pose"):
+		var want := mini(int(t / 2.5), 4)
+		if cs.pose_i != want:
+			cs._set_pose(want)
 	if shot_i < shots.size() and t >= shots[shot_i]:
 		var img := get_viewport().get_texture().get_image()
 		img.save_png("%s_%s_%d.png" % [out, scene, shot_i])

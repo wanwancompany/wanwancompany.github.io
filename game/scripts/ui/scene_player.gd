@@ -2,7 +2,8 @@ extends Node2D
 ## Layered-sprite scene player for private time with a CONSENTING partner (dating/married + agreed).
 ## Every layer is an empty slot the owner fills with their own art:
 ##   res://assets/scenes/<location_id>/<pose_id>/<layer>.png   (1280x720, transparent PNG)
-## Layer order comes from data/activities.json. Missing layers fall back to clothed placeholders.
+## Layer order comes from data/activities.json. Lookup per layer: <loc>/<pose>/<hero>+<partner>/,
+##   <loc>/<pose>/, _shared/<pose>/, then the location bg (data: locations[].bg). Missing layers fall back to clothed placeholders.
 
 var req: Dictionary
 var loc: Dictionary
@@ -47,7 +48,16 @@ func _set_pose(i: int) -> void:
 	var pose: Dictionary = _poses()[pose_i]
 	var missing: Array = []
 	for layer_name in GameData.activities.layer_order:
-		var p := "res://assets/scenes/%s/%s/%s.png" % [loc.get("id", ""), pose.id, layer_name]
+		var base := "res://assets/scenes/%s/%s/" % [loc.get("id", ""), pose.id]
+		# Optional per-couple art: <pose>/<hero_id>+<partner_id>/<layer>.png overrides the generic layer.
+		var p := base + "%s+%s/%s.png" % [hero_def.get("id", ""), partner.get("id", ""), layer_name]
+		if not ResourceLoader.exists(p):
+			p = base + layer_name + ".png"
+		# Shared layers (same couple art in every location) and the location background.
+		if not ResourceLoader.exists(p):
+			p = "res://assets/scenes/_shared/%s/%s.png" % [pose.id, layer_name]
+		if layer_name == "bg" and not ResourceLoader.exists(p):
+			p = loc.get("bg", "")
 		if ResourceLoader.exists(p):
 			layers[layer_name] = load(p)
 		else:
