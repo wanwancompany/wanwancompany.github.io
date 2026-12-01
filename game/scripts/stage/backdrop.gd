@@ -1,25 +1,42 @@
 class_name Backdrop
 extends Node2D
 ## Procedural parallax layer art (gothic, semi-Asian: Thai/Myanmar/Chinese silhouettes).
-## Owner art: put res://assets/backgrounds/<theme>_<layer>.png (1600 px wide, tiles horizontally)
-## and it replaces the procedural layer automatically.
+## Owner art: res://assets/backgrounds/<stage_id>_<layer>.(png|jpg) (per stage) or <theme>_<layer>.png,
+## 720 px tall, tiles horizontally (the parallax layer mirrors at the texture width). It replaces the
+## procedural layer automatically. A stage with its own "sky" painting hides the procedural "far" layer.
 
 var layer_name := "far"
 var pal: Dictionary = {}
 var theme := "thai"
 var tile_w := 1600.0
 var seed_ := 1
+var stage_id := ""
+var tex_w := 0.0
+
+static func find_tex(sid: String, th: String, layer: String) -> String:
+	for base in [sid, th]:
+		if base == "":
+			continue
+		for ext in ["png", "jpg"]:
+			var p := "res://assets/backgrounds/%s_%s.%s" % [base, layer, ext]
+			if ResourceLoader.exists(p):
+				return p
+	return ""
 
 func col(k: String) -> Color:
 	return Color.from_string(pal.get(k, "#333333"), Color.MAGENTA)
 
 func _ready() -> void:
-	var p := "res://assets/backgrounds/%s_%s.png" % [theme, layer_name]
-	if ResourceLoader.exists(p):
+	if layer_name == "far" and stage_id != "" and find_tex(stage_id, "", "sky") != "":
+		visible = false  # the stage's sky painting already contains its distant scenery
+		return
+	var p := find_tex(stage_id, theme, layer_name)
+	if p != "":
 		var s := Sprite2D.new()
 		s.texture = load(p)
 		s.centered = false
 		add_child(s)
+		tex_w = s.texture.get_width()
 		set_meta("textured", true)
 
 func _draw() -> void:

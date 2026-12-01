@@ -247,7 +247,7 @@ func _draw() -> void:
 	draw_set_transform(Vector2(0, -z), 0.0, Vector2.ONE)
 	if ko and not surrendered:
 		if team == "hero":
-			CharPainter.paint(self, def, "down", 7, facing, 1.0, Color(0.6, 0.5, 0.5, 0.8))
+			CharPainter.paint(self, def, "down", 7, facing, 1.2, Color(0.6, 0.5, 0.5, 0.8))
 		return
 	var pose := state
 	if surrendered:
@@ -266,19 +266,19 @@ func _draw() -> void:
 		tint = Color(1.8, 1.2, 1.2)
 	elif invuln > 0.0 and int(anim_t * 20.0) % 2 == 0:
 		tint = Color(1, 1, 1, 0.5)
-	var sc := 1.25 if role == "boss" else 1.0
+	var sc := 1.5 if role == "boss" else 1.2
 	if sheet:
 		_draw_sheet(pose, frame, tint, sc)
 	else:
 		CharPainter.paint(self, def, pose, frame, facing, sc, tint)
 	if surrendered:
-		draw_string(ThemeDB.fallback_font, Vector2(-60, -120), "[E] Recruit", HORIZONTAL_ALIGNMENT_CENTER, 120, 16, UI.GOLD)
+		draw_string(ThemeDB.fallback_font, Vector2(-60, -140), "[E] Recruit", HORIZONTAL_ALIGNMENT_CENTER, 120, 16, UI.GOLD)
 	elif team == "enemy" and hp < max_hp:
 		var w := 60.0 * sc
 		draw_rect(Rect2(-w * 0.5, -175 * sc, w, 6), UI.INK)
 		draw_rect(Rect2(-w * 0.5 + 1, -174 * sc, (w - 2) * hp / max_hp, 4), Color("c0302a"))
 	if is_player:
-		draw_colored_polygon(PackedVector2Array([Vector2(-7, -185), Vector2(7, -185), Vector2(0, -176)]), UI.GOLD)
+		draw_colored_polygon(PackedVector2Array([Vector2(-7, -205 * sc), Vector2(7, -205 * sc), Vector2(0, -196 * sc)]), UI.GOLD)
 
 func _draw_sheet(pose: String, frame: int, tint: Color, sc: float) -> void:
 	# Sheet layout: 8 columns (frames) x 8 rows (animations, see ROWS). Feet at bottom-centre of each cell.

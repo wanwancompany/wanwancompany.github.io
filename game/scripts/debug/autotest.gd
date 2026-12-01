@@ -29,6 +29,8 @@ func _ready() -> void:
 		GameState.companions.append({"id": "x", "base": "f_soldier_bob", "name": "Rebel Blade (Bob)", "gender": "f", "source": "captive"})
 	if setup == "boss":
 		GameState.current_stage = "stage1"
+	if setup in ["stage1", "stage2", "stage3"]:
+		GameState.current_stage = setup
 	GameState.goto(scene)
 
 func _process(delta: float) -> void:

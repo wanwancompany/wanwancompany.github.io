@@ -93,7 +93,10 @@ func _build_parallax() -> void:
 		b.pal = data.palette
 		b.theme = data.get("theme", "thai")
 		b.seed_ = hash(spec[0] + data.id)
+		b.stage_id = data.id
 		pl.add_child(b)
+		if b.tex_w > 0.0:
+			pl.motion_mirroring = Vector2(b.tex_w, 0)
 
 func _build_foreground() -> void:
 	var fb := ParallaxBackground.new()
@@ -108,7 +111,10 @@ func _build_foreground() -> void:
 	b.pal = data.palette
 	b.theme = data.get("theme", "thai")
 	b.modulate = Color(1, 1, 1, 0.9)
+	b.stage_id = data.id
 	pl.add_child(b)
+	if b.tex_w > 0.0:
+		pl.motion_mirroring = Vector2(b.tex_w, 0)
 
 func _draw() -> void:
 	# ground: stone road with depth lines (the walkable lane)
