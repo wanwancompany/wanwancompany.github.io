@@ -1,0 +1,11 @@
+[
+ {"id":"grey_soldier","name":"Grey Rebel","hp":40,"power":6,"speed":120,"gender":"m","colors":{"skin":"#c48a5e","hair":"#20150e","outfit":"#6d6f73","accent":"#3d3f44"},"hair_style":"helmet","build":"normal","weapon":"spear"},
+ {"id":"grey_captain","name":"Grey Captain","hp":60,"power":8,"speed":110,"gender":"m","colors":{"skin":"#b88058","hair":"#20150e","outfit":"#55575c","accent":"#c0a060"},"hair_style":"helmet","build":"heavy","weapon":"sword"},
+ {"id":"green_soldier","name":"Green Rebel","hp":45,"power":6,"speed":130,"gender":"m","colors":{"skin":"#c99066","hair":"#20150e","outfit":"#3f5a35","accent":"#2a3b24"},"hair_style":"helmet","build":"normal","weapon":"spear"},
+ {"id":"green_archer","name":"Green Skirmisher","hp":35,"power":7,"speed":150,"gender":"m","colors":{"skin":"#c99066","hair":"#2b1b10","outfit":"#4d6b3f","accent":"#2a3b24"},"hair_style":"short","build":"lean","weapon":"knife"},
+ {"id":"shirtless_brute","name":"Bare-Chest Raider","hp":55,"power":9,"speed":125,"gender":"m","colors":{"skin":"#a86c44","hair":"#140d08","outfit":"#5a3a22","accent":"#8a2b1f"},"hair_style":"shaved","build":"heavy","shirtless":true,"weapon":"fists"},
+ {"id":"f_soldier_ponytail","name":"Rebel Blade (Ponytail)","hp":40,"power":7,"speed":160,"gender":"f","colors":{"skin":"#e0ad86","hair":"#2a1a12","outfit":"#5d1f2c","accent":"#c9a24a"},"hair_style":"ponytail","build":"slim","weapon":"sword"},
+ {"id":"f_soldier_bob","name":"Rebel Blade (Bob)","hp":40,"power":7,"speed":160,"gender":"f","colors":{"skin":"#d9a37c","hair":"#6b2b1a","outfit":"#3b3550","accent":"#c9a24a"},"hair_style":"bob","build":"slim","weapon":"knife"},
+ {"id":"f_soldier_twin","name":"Rebel Blade (Twin Braids)","hp":38,"power":8,"speed":170,"gender":"f","colors":{"skin":"#e6b892","hair":"#151010","outfit":"#2f4a46","accent":"#d0b070"},"hair_style":"braids","build":"slim","weapon":"fan"},
+ {"id":"f_soldier_long","name":"Rebel Blade (Long Hair)","hp":45,"power":7,"speed":150,"gender":"f","colors":{"skin":"#cf9670","hair":"#3a2418","outfit":"#6b4b1f","accent":"#a33a2a"},"hair_style":"long","build":"slim","weapon":"spear"}
+]

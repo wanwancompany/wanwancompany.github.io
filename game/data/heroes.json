@@ -1,0 +1,22 @@
+[
+ {"id":"khem","name":"Khem Rattana","title":"Muay Thai Fighter","desc":"Black-haired, shirtless striker in minimal lacquered armor.",
+  "hp":120,"mana":100,"speed":230,"power":12,"range":70,
+  "colors":{"skin":"#c98e62","hair":"#15100c","outfit":"#7a1f1f","accent":"#d4a531"},"hair_style":"short","build":"lean","shirtless":true,
+  "special":{"id":"elbow_storm","name":"Elbow Storm","cost":30,"damage":34,"kind":"dash"},
+  "ultimate":{"id":"garuda_knee","name":"Garuda Knee","cost":100,"damage":80,"kind":"leap_aoe"}},
+ {"id":"sethra","name":"Sethra the Pale","title":"Moon Mage","desc":"Long white hair, elegant mustache, robes of ash silk.",
+  "hp":90,"mana":140,"speed":200,"power":9,"range":80,
+  "colors":{"skin":"#e2b893","hair":"#eeeae0","outfit":"#2c2a4a","accent":"#9fb7ff"},"hair_style":"long","build":"slim","mustache":true,
+  "special":{"id":"ghost_lantern","name":"Ghost Lantern","cost":25,"damage":30,"kind":"projectile"},
+  "ultimate":{"id":"moonfall","name":"Moonfall","cost":100,"damage":70,"kind":"screen_aoe"}},
+ {"id":"baran","name":"Baran Chainborn","title":"Chained Brawler","desc":"Muscular, mustached, tied undercut, broken chains on his wrists.",
+  "hp":150,"mana":90,"speed":190,"power":15,"range":75,
+  "colors":{"skin":"#b5784f","hair":"#3a2214","outfit":"#4a3b2a","accent":"#9a9a9a"},"hair_style":"undercut","build":"heavy","mustache":true,"chains":true,"shirtless":true,
+  "special":{"id":"chain_whip","name":"Chain Whip","cost":30,"damage":32,"kind":"wide_arc"},
+  "ultimate":{"id":"shackle_quake","name":"Shackle Quake","cost":100,"damage":85,"kind":"ground_slam"}},
+ {"id":"anan","name":"Brother Anan","title":"Wandering Priest","desc":"Handsome monk-priest with saffron sash and prayer beads.",
+  "hp":110,"mana":120,"speed":210,"power":10,"range":70,
+  "colors":{"skin":"#d29a6c","hair":"#1d140e","outfit":"#c4741b","accent":"#5b3a1e"},"hair_style":"topknot","build":"lean","beads":true,
+  "special":{"id":"bead_halo","name":"Bead Halo","cost":30,"damage":24,"kind":"heal_ring"},
+  "ultimate":{"id":"thousand_prayers","name":"Thousand Prayers","cost":100,"damage":65,"kind":"beams"}}
+]

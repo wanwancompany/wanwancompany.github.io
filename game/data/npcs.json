@@ -1,0 +1,18 @@
+[
+ {"id":"npc_somchai","name":"Somchai the Smith","gender":"m","village":"village_lotus","role":"smith","colors":{"skin":"#b5784f","hair":"#1a120c","outfit":"#5a4632","accent":"#888"},"hair_style":"short","build":"heavy",
+  "lines":["Rebels took half my iron. Bring their blades and I'll reforge them.","Your Muay Thai lad hits like a falling temple bell."]},
+ {"id":"npc_tun","name":"U Tun the Ferryman","gender":"m","village":"village_lotus","role":"elder","colors":{"skin":"#a87050","hair":"#d8d0c0","outfit":"#4a3a5a","accent":"#c9a24a"},"hair_style":"shaved","build":"normal","mustache":true,
+  "lines":["The river remembers every army that crossed it.","Kravan was once a temple guard. Grief made him iron."]},
+ {"id":"npc_wei","name":"Wei the Herbalist","gender":"m","village":"village_lotus","role":"healer","colors":{"skin":"#dcb08a","hair":"#101010","outfit":"#2f4a46","accent":"#d0b070"},"hair_style":"topknot","build":"lean",
+  "lines":["Lotus root for the stomach, tiger balm for the bruises.","Rest here and your wounds will close faster."]},
+ {"id":"npc_dang","name":"Dang the Watchman","gender":"m","village":"village_lotus","role":"guard","colors":{"skin":"#c48a5e","hair":"#20150e","outfit":"#6b2b1a","accent":"#999"},"hair_style":"short","build":"normal",
+  "lines":["If the rebels come back, I ring the bell. You come running.","I've seen smoke on the northern hills again."]},
+ {"id":"npc_malai","name":"Malai","gender":"f","village":"village_lotus","role":"weaver","romanceable":true,"colors":{"skin":"#e0ad86","hair":"#1c1210","outfit":"#7a2a3a","accent":"#d4a531"},"hair_style":"long","build":"slim",
+  "lines":["I weave silk by lantern light. Would you like to watch?","You fight for strangers. That's rare."],"likes":"silk ribbons"},
+ {"id":"npc_thida","name":"Thida","gender":"f","village":"village_lotus","role":"tea house keeper","romanceable":true,"colors":{"skin":"#d9a37c","hair":"#2a1a12","outfit":"#3b5a6a","accent":"#e0c080"},"hair_style":"bun","build":"slim",
+  "lines":["Jasmine tea, warrior? It's on the house tonight.","Tell me a story from the road."],"likes":"jasmine"},
+ {"id":"npc_lian","name":"Lian","gender":"f","village":"village_lotus","role":"archer","romanceable":true,"colors":{"skin":"#e6b892","hair":"#151010","outfit":"#2f3a2a","accent":"#c03030"},"hair_style":"ponytail","build":"slim",
+  "lines":["I can outshoot any rebel. Want to bet on it?","Train with me at dawn sometime."],"likes":"arrows"},
+ {"id":"npc_kanya","name":"Kanya","gender":"f","village":"village_lotus","role":"dancer","romanceable":true,"colors":{"skin":"#cf9670","hair":"#3a2418","outfit":"#8a5a1a","accent":"#d4a531"},"hair_style":"bob","build":"slim",
+  "lines":["The temple dance tells the story of the four guardians. Like you four.","Dance with me at the festival?"],"likes":"flowers"}
+]

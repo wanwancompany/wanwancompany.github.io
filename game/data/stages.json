@@ -1,0 +1,23 @@
+[
+ {"id":"stage1","name":"Stage 1 - The Burning Rice Road","implemented":true,"length":3600,
+  "palette":{"sky_top":"#2a1a2e","sky_bottom":"#a8503a","far":"#3a2433","mid":"#24161f","ground":"#4a3428","fore":"#140c0e","moon":"#f2d7a0"},
+  "theme":"thai","waves":[
+   {"at":500,"enemies":["grey_soldier","grey_soldier","green_soldier"]},
+   {"at":1200,"enemies":["f_soldier_ponytail","shirtless_brute","green_archer"]},
+   {"at":1900,"enemies":["grey_captain","f_soldier_bob","f_soldier_twin","green_soldier"]},
+   {"at":2600,"enemies":["shirtless_brute","f_soldier_long","grey_soldier","green_archer"]}],
+  "boss":"kravan","boss_at":3200,"reward_gold":120,"unlocks":["village_lotus","stage2"]},
+ {"id":"stage2","name":"Stage 2 - Moat of the Naga (stub)","implemented":false,"length":4000,"theme":"myanmar","boss":"mae_naga",
+  "palette":{"sky_top":"#14222a","sky_bottom":"#3d6a5a","far":"#203a34","mid":"#142420","ground":"#33402e","fore":"#0a120e","moon":"#cfe8d0"},
+  "waves":[{"at":600,"enemies":["green_soldier","green_soldier","f_soldier_bob"]},{"at":1500,"enemies":["green_archer","f_soldier_twin","green_soldier"]}],"boss_at":3600,"reward_gold":150,"unlocks":["village_irrawaddy","stage3"]},
+ {"id":"stage3","name":"Stage 3 - Pagoda of Ash (stub)","implemented":false,"length":4200,"theme":"myanmar","boss":"",
+  "palette":{"sky_top":"#1a1414","sky_bottom":"#6a4a3a","far":"#2e2222","mid":"#1e1616","ground":"#3e3028","fore":"#0e0a0a","moon":"#e8c8a0"},
+  "waves":[{"at":600,"enemies":["grey_captain","shirtless_brute"]}],"boss_at":3800,"reward_gold":170,"unlocks":["stage4"]},
+ {"id":"stage4","name":"Stage 4 - Red Dragon Gate (stub)","implemented":false,"length":4600,"theme":"chinese","boss":"zhao_yan",
+  "palette":{"sky_top":"#200a0e","sky_bottom":"#8a2a1e","far":"#3a1416","mid":"#240c0e","ground":"#40221a","fore":"#100606","moon":"#ffd0a0"},
+  "waves":[{"at":600,"enemies":["grey_captain","green_soldier","f_soldier_long"]}],"boss_at":4200,"reward_gold":250,"unlocks":[]},
+ {"id":"raid_lotus","name":"Raid on Lotus Village","implemented":true,"length":2200,"theme":"thai","raid":true,"village":"village_lotus",
+  "palette":{"sky_top":"#1e1020","sky_bottom":"#c05a2a","far":"#3a2030","mid":"#241420","ground":"#4a3428","fore":"#140c0e","moon":"#ffb070"},
+  "waves":[{"at":300,"enemies":["grey_soldier","green_soldier","f_soldier_bob"]},{"at":1100,"enemies":["shirtless_brute","grey_captain","f_soldier_twin"]}],
+  "boss":"","boss_at":0,"reward_gold":80,"unlocks":[]}
+]

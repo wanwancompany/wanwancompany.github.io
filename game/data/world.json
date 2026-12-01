@@ -1,0 +1,9 @@
+{"nodes":[
+  {"id":"camp","name":"Warriors' Camp","type":"camp","pos":[160,520],"unlocked":true},
+  {"id":"stage1","name":"The Burning Rice Road","type":"stage","pos":[360,420]},
+  {"id":"village_lotus","name":"Lotus Village (Ban Bua)","type":"village","pos":[560,520]},
+  {"id":"stage2","name":"Moat of the Naga","type":"stage","pos":[760,380]},
+  {"id":"village_irrawaddy","name":"Irrawaddy Ferry Town","type":"village","pos":[930,500]},
+  {"id":"stage3","name":"Pagoda of Ash","type":"stage","pos":[1040,300]},
+  {"id":"stage4","name":"Red Dragon Gate","type":"stage","pos":[1150,170]}],
+ "edges":[["camp","stage1"],["stage1","village_lotus"],["village_lotus","stage2"],["stage2","village_irrawaddy"],["village_irrawaddy","stage3"],["stage3","stage4"]]}

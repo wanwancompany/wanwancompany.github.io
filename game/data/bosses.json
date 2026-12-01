@@ -1,0 +1,11 @@
+[
+ {"id":"kravan","name":"General Kravan, the Iron Rebel","gender":"m","hp":600,"power":14,"speed":120,"implemented":true,"stage":"stage1",
+  "colors":{"skin":"#a87050","hair":"#d8d0c0","outfit":"#3b3d44","accent":"#b0302a"},"hair_style":"long","build":"heavy","mustache":true,"weapon":"glaive",
+  "moves":["charge","glaive_sweep","summon_guards"],"recruitable":true},
+ {"id":"mae_naga","name":"Lady Naga of the Green Moat","gender":"f","hp":480,"power":13,"speed":150,"implemented":false,"stage":"stage2",
+  "colors":{"skin":"#d8a07a","hair":"#0f2a22","outfit":"#1f4a3a","accent":"#d4b04a"},"hair_style":"long","build":"slim","weapon":"whip",
+  "moves":["serpent_lash","poison_mist","dash"],"recruitable":true},
+ {"id":"zhao_yan","name":"Warlord Zhao Yan","gender":"m","hp":600,"power":16,"speed":110,"implemented":false,"stage":"stage4",
+  "colors":{"skin":"#d4a27c","hair":"#101010","outfit":"#5a1a1a","accent":"#d4a531"},"hair_style":"topknot","build":"heavy","weapon":"halberd",
+  "moves":["dragon_cleave","fire_rain","rage_mode"],"recruitable":true}
+]
