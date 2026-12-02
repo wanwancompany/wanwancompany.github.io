@@ -55,6 +55,14 @@ func _process(delta: float) -> void:
 				p.position.y = move_toward(p.position.y, 580.0, 4.0)
 			if int(t) % 4 == 3 and p.mana >= 30:
 				cs.try_special(p, p.mana >= 100)
+	if scene == "Story" and cs and ("i" in cs):
+		var want := mini(int(t / 4.0), 3)
+		if int(cs.i) != want:
+			cs.i = want
+			if cs.has_method("_show"):
+				cs._show()
+			if "chars" in cs:
+				cs.chars = 9999.0
 	if scene == "Village" and cs and cs.get("pause"):
 		if t > 0.8 and t < 0.9 and not cs.pause.visible:
 			cs.pause.open(); cs.pause.show_activities()

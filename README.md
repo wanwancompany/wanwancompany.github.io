@@ -6,7 +6,7 @@ A 2.5D side-scrolling dark-fantasy beat 'em up built with **Godot 4.3** (GDScrip
 
 > Adults only. Graphic violence, blood, gore and mature relationship themes. All characters are adults.
 > Art status: anime sprite sheets (8 frames x 8 actions, transparent) for the 4 heroes, 9 soldiers (5 male, 4 female), General Kravan and 8 villagers;
-> hero portraits; painted parallax backgrounds (sky / mid / transparent foreground) for Stages 1-3; Private Evening backgrounds and separate male/female
+> hero portraits; painted parallax backgrounds (sky / mid / transparent foreground / ground) for Stages 1-3; painted opening story slides; Private Evening backgrounds and separate male/female
 > layers for 5 clothed, non-sexual poses. Still drawn in code: backdrops of other areas,
 > story slides, the stub bosses (Mae Naga etc.) and enemy/boss portraits. Previews: `preview/`. Art pipeline notes: see "Art pipeline" below.
 
@@ -76,7 +76,7 @@ Generated on magenta, keyed to alpha with Pillow/scipy, sliced into 8 frames per
 - **Grid:** 8 columns x 8 rows. Every cell has the same size; recommended **128 x 160 px** per cell, which makes the sheet 1024 x 1280. On stage, fighters are drawn at 1.2x and bosses at 1.5x.
 - **Columns:** frames 0-7, played at 12 fps (attacks run 0-7 across about 0.4 s).
 - **Rows:** 0 idle, 1 walk, 2 punch, 3 kick, 4 jump, 5 special/cast, 6 hurt, 7 knocked down (lying).
-- **Walk row:** 4 key poses (contact, passing, opposite contact, passing), each held for 2 frames, so the legs alternate. Walk frames are anchored on the torso, not the feet. Check with `preview/walk_cycles.png`.
+- **Walk row:** 4 key poses (contact, passing, opposite contact, passing), each held for 2 frames. The walk is a modest, grounded side-scroller step — feet stay close to the ground, a short left-right weight shift, no high knees or kicks. Walk frames are anchored on the torso. Check with `preview/walk_cycles.png`.
 - **Pivot:** feet at the bottom-centre of each cell. Draw facing **right**; the game mirrors for left.
 - **Style:** anime fighting-game look, dark-brown outlines (`#2b160c`) rather than black.
 
@@ -85,9 +85,9 @@ Generated on magenta, keyed to alpha with Pillow/scipy, sliced into 8 frames per
 | What | Path | Size |
 |---|---|---|
 | Portraits (HUD, menus, dialogue) | `assets/portraits/<id>.png` | square, e.g. 256x256 |
-| Parallax layers (per stage) | `assets/backgrounds/<stage_id>_<layer>.png` or `.jpg`, e.g. `stage2_sky.jpg`, `stage2_mid.png`, `stage2_fore.png`; used before the theme files. When a stage has its own sky, the theme's `far` layer is hidden. | any width (tiles horizontally; mirroring = texture width), 720 tall, transparent except sky |
+| Parallax layers (per stage) | `assets/backgrounds/<stage_id>_<layer>.png` or `.jpg`, e.g. `stage2_sky.jpg`, `stage2_mid.png`, `stage2_fore.png`, `stage2_ground.jpg`; used before the theme files. When a stage has its own sky, the theme's `far` layer is hidden. A painted `ground` tiles along the walkable lane (280 px tall, drawn from y=440). | sky/mid/fore: any width (tiles horizontally; mirroring = texture width), 720 tall, transparent except sky. Ground: 280 tall, opaque |
 | Parallax layers (per theme) | `assets/backgrounds/<theme>_<layer>.png`, theme = `thai`/`myanmar`/`chinese`, layer = `sky`/`far`/`mid`/`fore` | 1600 px wide (tiles horizontally), 720 tall, transparent except sky |
-| Story slides | `assets/story/slide_1.png` ... `slide_4.png` | 1280x720 |
+| Story slides | `assets/story/slide_1.png` ... `slide_4.png` (painted cinematic stills; titles and captions are drawn over the bottom bar) | 1280x720 |
 | Activity scene layers | `assets/scenes/<location>/<pose>/<layer>.png`, location = `inn_room`/`forest_spring`/`shrine_garden`, pose = `pose1`...`pose5`, layer = `bg, partner_back, hero_body, partner_body, hero_outfit, partner_outfit, fx, fore` (draw order) | 1280x720 transparent PNG |
 
 After adding files, open the project in Godot once so it imports them, then re-export.

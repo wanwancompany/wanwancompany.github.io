@@ -83,7 +83,7 @@ func _build_parallax() -> void:
 	var pb := ParallaxBackground.new()
 	pb.layer = -10
 	add_child(pb)
-	for spec in [["sky", 0.05], ["far", 0.25], ["mid", 0.55]]:
+	for spec in [["sky", 0.05], ["far", 0.25], ["mid", 0.55], ["ground", 1.0]]:
 		var pl := ParallaxLayer.new()
 		pl.motion_scale = Vector2(spec[1], 0)
 		pl.motion_mirroring = Vector2(1600, 0)
@@ -117,7 +117,9 @@ func _build_foreground() -> void:
 		pl.motion_mirroring = Vector2(b.tex_w, 0)
 
 func _draw() -> void:
-	# ground: stone road with depth lines (the walkable lane)
+	# Painted ground is a parallax layer (motion 1). Procedural lane is the fallback.
+	if Backdrop.find_tex(String(data.get("id", "")), "", "ground") != "":
+		return
 	var g := Color.from_string(data.palette.get("ground", "#4a3428"), Color.BROWN)
 	draw_rect(Rect2(-400, 440, length + 800, 300), g)
 	draw_rect(Rect2(-400, 440, length + 800, 8), g.lightened(0.15))
@@ -128,12 +130,13 @@ func _draw() -> void:
 	while x < length + 400:
 		draw_line(Vector2(x, 450), Vector2(x - 120, 720), g.darkened(0.12), 2)
 		x += 160
-	# blood-red banners on posts every 600px
+	# blood-red banners on posts every 600px (procedural stages only)
 	x = 300.0
 	while x < length:
 		draw_rect(Rect2(x, 300, 8, 150), UI.INK)
 		draw_colored_polygon(PackedVector2Array([Vector2(x + 8, 305), Vector2(x + 50, 305), Vector2(x + 50, 380), Vector2(x + 29, 365), Vector2(x + 8, 380)]), UI.BLOOD)
 		x += 600
+
 
 # ---------------- main loop ----------------
 func _process(delta: float) -> void:
